@@ -5,33 +5,189 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - Gestion Interne Prêts Matériel</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 400px; margin: 0 auto; padding: 20px; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; }
-        .form-group input { width: 100%; padding: 8px; box-sizing: border-box; }
-        .button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
-        .error { color: red; margin-bottom: 15px; padding: 8px; background: #f8d7da; border-radius: 4px; }
+        :root {
+            --primary-dark: #2c3e50;
+            --primary: #3498db;
+            --primary-light: #e8f4fd;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --text-dark: #333333;
+            --text-light: #7f8c8d;
+            --bg: #fafcff;
+            --card: #ffffff;
+            --border: #d5d8dc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            background-color: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: var(--primary-dark);
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group-label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 15px;
+            color: var(--text-dark);
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-group-input::placeholder {
+            color: #aaa;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 500;
+            color: white;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .login-button:hover {
+            background-color: #2980b9;
+        }
+
+        .login-button:active {
+            transform: scale(0.98);
+        }
+
+        .login-button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .error-message {
+            background-color: #fed7d7;
+            border: 1px solid #fc8b8b;
+            color: var(--accent);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .login-link a:hover {
+            color: #2980b9;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 20px 15px;
+            }
+        }
     </style>
 </head>
 <body>
-    <h2>Connexion</h2>
-    
-    <% if (error) { %>
-        <div class="error"><strong>Erreur :</strong> <%= error %></div>
-    <% } %>
-
-    <form action="/login" method="POST">
-        <div class="form-group">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" required>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Connexion</h1>
+            <p>Gestion Interne des Prêts de Matériel</p>
         </div>
-        <div class="form-group">
-            <label for="password">Mot de passe</label>
-            <input type="password" id="password" name="password" required>
-        </div>
-        <button type="submit" class="button">Se connecter</button>
-    </form>
 
-    <p><a href="/">Retour à l'accueil</a></p>
+        <% if (error) { %>
+            <div class="error-message">
+                <strong>Erreur :</strong> <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label class="form-group-label" for="username">Identifiant</label>
+                <input type="text" id="username" name="username" class="form-group-input" required placeholder="Votre identifiant">
+            </div>
+
+            <div class="form-group">
+                <label class="form-group-label" for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" class="form-group-input" required placeholder="Votre mot de passe">
+            </div>
+
+            <button type="submit" class="login-button">Se connecter</button>
+
+            <div class="login-link">
+                <a href="/">Retour à l'accueil</a>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
