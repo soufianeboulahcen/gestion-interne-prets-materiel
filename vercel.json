@@ -1,0 +1,28 @@
+{
+    "entryPoint": "src/app.js",
+    "functions": {
+        "api/login": {
+            "runtime": "nodejs20.x"
+        },
+        "api/tableau-bord": {
+            "runtime": "nodejs20.x"
+        },
+        "api/admin": {
+            "runtime": "nodejs20.x"
+        },
+        "api/demande": {
+            "runtime": "nodejs20.x"
+        },
+        "api/equipements": {
+            "runtime": "nodejs20.x"
+        }
+    },
+    "routes": [
+        {"src": "/", "dest": "/api/"},
+        {"src": "/login", "dest": "/api/login"},
+        {"src": "/tableau-bord", "dest": "/api/tableau-bord"},
+        {"src": "/admin", "dest": "/api/admin"},
+        {"src": "/demande", "dest": "/api/demande"},
+        {"src": "/admin/equipements", "dest": "/api/equipements"}
+    ]
+}
