@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Gestion Interne Prêts Matériel</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #333; }
+        .nav a.button { background: #007bff; color: white; padding: 8px 15px; border-radius: 4px; }
+        .container { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Accueil</a>
+        <% if (user) { %>
+            <a href="/tableau-bord">Tableau de bord</a>
+            <% if (user.role === 'admin') { %>
+                <a href="/admin">Administration</a>
+            <% } %>
+            <a href="/logout">Déconnexion</a>
+        <% } else { %>
+            <a href="/login">Connexion</a>
+        <% } %>
+    </div>
+
+    <% if (user) { %>
+        <div class="container">
+            <h1>Bienvenue <%= user.username %> !</h1>
+            <p>Rôle : <%= user.role === 'admin' ? 'Administrateur' : 'Utilisateur' %></p>
+            <% if (user.role === 'admin') { %>
+                <p>Vous avez les privilèges complets.</p>
+            <% } %>
+        </div>
+    <% } else { %>
+        <div class="container">
+            <h1>Connexion</h1>
+            <p>Veuillez vous connecter pour accéder au système.</p>
+        </div>
+    <% } %>
+</body>
+</html>

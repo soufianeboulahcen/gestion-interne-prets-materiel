@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - Gestion Interne Prêts Matériel</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #333; }
+        .card { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .admin-only { color: #dc3545; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Accueil</a>
+        <a href="/logout">Déconnexion</a>
+        <% if (user.role === 'admin') { %>
+            <a href="/admin">Administration</a>
+        <% } %>
+    </div>
+
+    <h1>Bienvenue <%= user.username %> au tableau de bord</h1>
+    <p>Rôle : <%= user.role === 'admin' ? 'Administrateur' : 'Utilisateur' %></p>
+
+    <% if (user.role === 'admin') { %>
+        <div class="card admin-only">
+            <strong>Note :</strong> Vous voyez la section administration. Les utilisateurs standards ne voient pas ceci.
+        </div>
+    <% } %>
+
+    <% if (equipements && equipements.length > 0) { %>
+        <h2>Équipements disponibles</h2>
+        <ul>
+            <% equipements.forEach(eq => { %>
+                <li>
+                    <strong><%= eq.nom %></strong> - <%= eq.etat %>
+                    <% if (user.role === 'admin') { %>
+                        <small>ID: <%= eq.id %></small>
+                    <% } %>
+                </li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p>Aucun équipement trouvé. Les administrateurs peuvent en ajouter via le panneau d'administration.</p>
+    <% } %>
+</body>
+</html>

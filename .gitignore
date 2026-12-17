@@ -1,0 +1,11 @@
+# Base de données SQLite (contient des données sensibles)
+database.db
+
+# Dépendances Node (peuvent être reinstallées avec npm install)
+node_modules/
+
+# Lock file npm (optionnel, mais bonne pratique)
+package-lock.json
+
+# Fichiers d'environnement locaux
+.env*
